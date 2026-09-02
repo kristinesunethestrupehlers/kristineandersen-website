@@ -70,3 +70,6 @@ Thumbs.db
 # CV og LinkedIn-tekst, ikke en del af det publicerede site
 cv.html
 linkedin.md
+
+# Ansoegninger, ikke en del af det publicerede site
+jobsoegning/
