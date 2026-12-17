@@ -5,6 +5,14 @@
     <link>https://kristine.ehlers.me/docklings/appcast.xml</link>
     <language>en</language>
     <item>
+      <title>Docklings 1.0.2</title>
+      <pubDate>Thu, 17 Dec 2026 18:43:48 +0000</pubDate>
+      <sparkle:version>3</sparkle:version>
+      <sparkle:shortVersionString>1.0.2</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/kristinesunethestrupehlers/kristineandersen-website/releases/download/docklings-1.0.2/Docklings-1.0.2.dmg" sparkle:edSignature="kgGBBFlmYsojZA8aMbLYp/CA42QgfN/JTeLzWHY9QXk2QQ2iYyeQVTe/yaxDc5mSdU1vTuu82798jqUKm78aAw==" length="3408486" type="application/octet-stream"/>
+    </item>
+    <item>
       <title>Docklings 1.0.1</title>
       <pubDate>Thu, 17 Dec 2026 13:37:57 +0000</pubDate>
       <sparkle:version>2</sparkle:version>
