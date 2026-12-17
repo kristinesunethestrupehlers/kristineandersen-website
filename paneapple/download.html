@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download Paneapple</title>
+<meta name="description" content="Download Paneapple for macOS. Free, signed and notarized, requires macOS 26 or later.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/paneapple.css">
+<link rel="icon" href="assets/img/icon.png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="back" href="https://kristine.ehlers.me/">&larr; kristine.ehlers.me</a>
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" style="color: var(--gold)">
+        <path d="M16 8.4C14.9 5.6 13.6 3.8 11.8 2.4c3.1.6 4.9 2.6 5.6 6Z" fill="#2E7D5B"/>
+        <path d="M16.4 8.4C17.1 5 18.9 3 22 2.4c-1.8 1.4-3.1 3.2-4.2 6Z" fill="#2E7D5B"/>
+        <rect x="5" y="9.5" width="22" height="20" rx="3.5" stroke="currentColor" stroke-width="2.2"/>
+        <path d="M16 10.6V28.4M6.1 19.5H25.9" stroke="currentColor" stroke-width="1.8"/>
+        <rect x="7.4" y="21.1" width="7.2" height="6.4" rx="1.4" fill="currentColor"/>
+      </svg>
+      Paneapple
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="docs/index.html">Documentation</a>
+      <a href="download.html" aria-current="page">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap" style="padding:3rem 24px 2rem">
+
+<h1>Download</h1>
+<p class="docs-lede">Free, signed with a Developer ID, and notarized by Apple.</p>
+
+<p><a class="btn btn-primary btn-lg" href="https://github.com/kristinesunethestrupehlers/kristineandersen-website/releases/download/paneapple-1.0/Paneapple-1.0.dmg">Download Paneapple 1.0</a></p>
+<p class="hero-note">Disk image, 4 MB · macOS 26 or later · Apple Silicon and Intel</p>
+
+<h2>Latest version</h2>
+
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Version</th><th>Released</th><th>Requires</th><th>Download</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1.0</td>
+      <td>December 2026</td>
+      <td>macOS 26 or later</td>
+      <td><a href="https://github.com/kristinesunethestrupehlers/kristineandersen-website/releases/download/paneapple-1.0/Paneapple-1.0.dmg">Paneapple-1.0.dmg</a></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Installing</h2>
+<ol class="steps">
+  <li><strong>Open the disk image</strong> and drag Paneapple to your Applications folder.</li>
+  <li><strong>Open Paneapple.</strong> A short welcome walks you through it in under a
+  minute.</li>
+  <li><strong>Grant Accessibility access</strong> when asked. It is the only permission the
+  window buttons need. <a href="docs/permissions.html">Why it needs this →</a></li>
+  <li><strong>Try it.</strong> Your window buttons appear in the menu bar, right after the
+  app's menus. Click one.</li>
+</ol>
+
+<h2>Requirements</h2>
+<div class="table-scroll">
+<table>
+  <tbody>
+    <tr><th scope="row">macOS</th><td>26.0 or later</td></tr>
+    <tr><th scope="row">Architecture</th><td>Apple Silicon and Intel</td></tr>
+    <tr><th scope="row">Permissions</th><td>Accessibility (required). Input Monitoring only for the extras, Screen Recording only for window previews</td></tr>
+    <tr><th scope="row">Disk</th><td>Under 10 MB</td></tr>
+    <tr><th scope="row">Network</th><td>Only the update check, once a day, if you allow it. It sends nothing but the version number.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Updating</h2>
+<p>Paneapple updates itself. The second time you open it, it asks whether to look for updates
+automatically. Say yes, and it checks once a day and offers each new version when it is out. The
+update is signed, and Paneapple refuses one that is not.</p>
+<p>You can check by hand from the menu bar icon → <strong>Check for Updates…</strong>, and turn the
+daily check on or off in Settings → General. Downloading a newer disk image from this page and
+replacing the app works too.</p>
+
+<h2>Uninstalling</h2>
+<ol class="steps">
+  <li><strong>If you use “Colour the menu bar”</strong>, switch it off first in Settings → Dock, then
+  visit each of your desktops (Spaces) once. Paneapple puts your own desktop picture back on each
+  desktop as you visit it. macOS only lets an app change the desktop you are looking at, so this is
+  the one step it cannot do for you.</li>
+  <li><strong>Quit Paneapple</strong> from the menu bar icon.</li>
+  <li><strong>Move the app to the Trash.</strong></li>
+  <li><strong>Remove its settings</strong> if you want nothing left behind:
+    <pre><code>rm -rf ~/Library/Application\ Support/Paneapple
+defaults delete com.paneapple.Paneapple</code></pre>
+  </li>
+  <li><strong>Revoke the permissions</strong> in System Settings → Privacy &amp; Security,
+  under Accessibility, under Input Monitoring if you used the extras, and under Screen Recording
+  if you turned on window previews.</li>
+</ol>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© 2026 Kristine Sune Thestrup Ehlers</span>
+    <a href="docs/index.html">Documentation</a>
+    <a href="index.html">Home</a>
+    <a href="https://kristine.ehlers.me/">More apps by Kristine</a>
+  </div>
+</footer>
+
+</body>
+</html>

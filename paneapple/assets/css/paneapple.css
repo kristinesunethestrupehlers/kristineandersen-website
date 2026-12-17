@@ -1,0 +1,473 @@
+/* =============================================================================
+   Paneapple — shared stylesheet for the website and the documentation.
+
+   One file, no build step, no dependencies (ADR 0012). Light and dark are both
+   first-class via prefers-color-scheme.
+
+   Body text is never gold: #D98A0B on white is ~3.1:1, which passes AA for
+   large text and non-text indicators only.
+   ============================================================================= */
+
+/* ---------- Tokens ---------- */
+:root {
+  --gold:        #D98A0B;
+  --gold-soft:   #F6C766;
+  --gold-wash:   #FDF4E1;
+  --leaf:        #2E7D5B;
+  --rind:        #8A5A2B;
+  --warn:        #C2410C;
+
+  --bg:          #FBFBFD;
+  --surface:     #FFFFFF;
+  --surface-alt: #F4F4F7;
+  --text:        #1D1D1F;
+  --text-dim:    #6B6B73;
+  --border:      #E3E3E8;
+
+  --r-ctl:  6px;
+  --r-card: 10px;
+  --r-panel: 14px;
+  --r-hero: 20px;
+
+  --shadow: 0 1px 2px rgb(0 0 0 / .06), 0 8px 24px rgb(0 0 0 / .06);
+
+  --measure: 68ch;
+  --page: 1080px;
+
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --gold:        #F0AE3C;
+    --gold-soft:   #8A5A12;
+    --gold-wash:   #2A2113;
+    --leaf:        #4CA97C;
+    --rind:        #C08A50;
+    --warn:        #F97316;
+
+    --bg:          #0E1013;
+    --surface:     #171A1F;
+    --surface-alt: #1F232A;
+    --text:        #F2F2F5;
+    --text-dim:    #9A9AA5;
+    --border:      #2A2F37;
+
+    /* Dark mode uses borders, not shadows, for separation. */
+    --shadow: none;
+  }
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 { line-height: 1.2; margin: 0 0 .5em; letter-spacing: -.01em; }
+h1 { font-size: 34px; font-weight: 700; }
+h2 { font-size: 22px; font-weight: 600; margin-top: 2em; }
+h3 { font-size: 18px; font-weight: 600; margin-top: 1.75em; }
+p, ul, ol { margin: 0 0 1em; max-width: var(--measure); }
+li { margin-bottom: .35em; }
+small, .small { font-size: 14px; color: var(--text-dim); }
+
+a { color: var(--gold); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--gold) 35%, transparent); }
+a:hover { border-bottom-color: var(--gold); }
+a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 2px; }
+
+hr { border: 0; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+
+code {
+  font-family: var(--mono);
+  font-size: .88em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: .12em .38em;
+}
+pre {
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.55;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  padding: 1rem 1.1rem;
+  overflow-x: auto;
+}
+pre code { background: none; border: 0; padding: 0; font-size: inherit; }
+
+/* Keycap. Used constantly in the docs, so it has to look right. */
+kbd {
+  font-family: var(--font);
+  font-size: .84em;
+  font-weight: 500;
+  display: inline-block;
+  min-width: 1.9em;
+  text-align: center;
+  padding: .18em .45em;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: var(--r-ctl);
+  box-shadow: 0 1px 0 rgb(0 0 0 / .04);
+  white-space: nowrap;
+}
+.combo { display: inline-flex; align-items: center; gap: .22em; white-space: nowrap; }
+.combo .plus { color: var(--text-dim); font-size: .8em; }
+
+/* ---------- Layout ---------- */
+.wrap { max-width: var(--page); margin: 0 auto; padding: 0 24px; }
+
+.skip {
+  position: absolute; left: -9999px;
+  background: var(--surface); color: var(--text);
+  padding: .6rem 1rem; border-radius: var(--r-ctl); z-index: 100;
+}
+.skip:focus { left: 24px; top: 12px; }
+
+/* ---------- Site header ---------- */
+.site-head {
+  position: sticky; top: 0; z-index: 40;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.site-head .wrap { display: flex; align-items: center; gap: 1.5rem; height: 56px; }
+.brand { display: flex; align-items: center; gap: .55rem; font-weight: 600; font-size: 17px; color: var(--text); border: 0; }
+.brand img, .brand svg { width: 26px; height: 26px; display: block; }
+.site-nav { margin-left: auto; display: flex; gap: 1.25rem; align-items: center; }
+.site-nav a { color: var(--text-dim); border: 0; font-size: 15px; }
+.site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--text); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font: inherit; font-weight: 500; font-size: 16px;
+  padding: .62rem 1.15rem;
+  border-radius: var(--r-ctl);
+  border: 1px solid transparent;
+  cursor: pointer; text-decoration: none;
+}
+.btn-primary {
+  /* Gold as a surface, with near-black text: the accessible way to use this hue. */
+  background: var(--gold); color: #1A1206; border-color: color-mix(in srgb, var(--gold) 70%, #000);
+}
+.btn-primary:hover { background: color-mix(in srgb, var(--gold) 88%, #000); }
+.btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
+.btn-secondary:hover { background: var(--surface-alt); }
+.btn-lg { font-size: 17px; padding: .8rem 1.5rem; }
+.btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* ---------- Hero ---------- */
+.hero { padding: 5rem 0 3.5rem; text-align: center; }
+.hero h1 { font-size: clamp(36px, 6vw, 56px); font-weight: 700; letter-spacing: -.022em; margin-bottom: .35em; }
+.hero .lede { font-size: clamp(18px, 2.4vw, 21px); color: var(--text-dim); max-width: 40ch; margin: 0 auto 2rem; }
+.hero-actions { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; }
+.hero-note { margin-top: 1rem; font-size: 14px; color: var(--text-dim); }
+.hero-icon { width: 108px; height: 108px; margin: 0 auto 1.5rem; display: block; }
+
+/* ---------- Cards ---------- */
+.grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-panel);
+  padding: 1.35rem;
+  box-shadow: var(--shadow);
+}
+.card h3 { margin-top: 0; font-size: 17px; }
+.card p { color: var(--text-dim); font-size: 15px; margin-bottom: 0; }
+.card-icon {
+  width: 34px; height: 34px; margin-bottom: .8rem;
+  display: grid; place-items: center;
+  border-radius: 8px;
+  background: var(--gold-wash); color: var(--gold);
+}
+
+/* ---------- Callouts ---------- */
+.note, .warning, .tip {
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--text-dim);
+  border-radius: var(--r-ctl);
+  background: var(--surface);
+  padding: .9rem 1.1rem;
+  margin: 1.5rem 0;
+  max-width: var(--measure);
+  font-size: 15px;
+}
+.note    { border-left-color: var(--gold); }
+.tip     { border-left-color: var(--leaf); }
+.warning { border-left-color: var(--warn); }
+.note > :last-child, .warning > :last-child, .tip > :last-child { margin-bottom: 0; }
+.note strong, .warning strong, .tip strong { display: block; margin-bottom: .2rem; }
+
+/* ---------- Tables ---------- */
+.table-scroll { overflow-x: auto; margin: 1.5rem 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; padding: .6rem .8rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-dim); }
+tbody tr:last-child td { border-bottom: 0; }
+
+/* ---------- Numbered steps ---------- */
+.steps { list-style: none; counter-reset: step; padding: 0; max-width: var(--measure); }
+.steps > li { counter-increment: step; position: relative; padding-left: 2.6rem; margin-bottom: 1.5rem; }
+.steps > li::before {
+  content: counter(step);
+  position: absolute; left: 0; top: -1px;
+  width: 1.8rem; height: 1.8rem;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--gold-wash); color: var(--gold);
+  border: 1px solid color-mix(in srgb, var(--gold) 30%, transparent);
+  font-size: 14px; font-weight: 600;
+}
+.steps > li > strong { display: block; }
+
+/* ---------- Screenshot frame ---------- */
+figure { margin: 1.75rem 0; max-width: 100%; }
+figure img, .shot {
+  display: block; max-width: 100%; height: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--r-panel);
+  box-shadow: var(--shadow);
+  background: var(--surface-alt);
+}
+figcaption { font-size: 14px; color: var(--text-dim); margin-top: .6rem; }
+.shot-placeholder {
+  display: grid; place-items: center;
+  min-height: 260px;
+  border: 1px dashed var(--border);
+  border-radius: var(--r-panel);
+  background: var(--surface-alt);
+  color: var(--text-dim);
+  font-size: 14px;
+  text-align: center;
+  padding: 2rem;
+}
+
+/* ---------- Docs shell ---------- */
+.docs { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 3rem; padding: 2.5rem 0 5rem; align-items: start; }
+.docs-nav { position: sticky; top: 80px; font-size: 15px; }
+.docs-nav h4 {
+  font-size: 12px; text-transform: uppercase; letter-spacing: .06em;
+  color: var(--text-dim); margin: 1.5rem 0 .5rem;
+}
+.docs-nav h4:first-child { margin-top: 0; }
+.docs-nav ul { list-style: none; padding: 0; margin: 0; }
+.docs-nav li { margin: 0; }
+.docs-nav a {
+  display: block; padding: .32rem .6rem; margin-left: -.6rem;
+  border: 0; border-radius: var(--r-ctl);
+  color: var(--text-dim);
+}
+.docs-nav a:hover { background: var(--surface-alt); color: var(--text); }
+.docs-nav a[aria-current="page"] { background: var(--gold-wash); color: var(--gold); font-weight: 500; }
+.docs-main { min-width: 0; }
+.docs-main > h1 { margin-bottom: .3em; }
+.docs-lede { font-size: 19px; color: var(--text-dim); max-width: var(--measure); margin-bottom: 2rem; }
+
+.pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); font-size: 15px; }
+
+/* ---------- Grid diagram (used in docs to explain zones) ----------
+   Set --cols and --rows per instance; everything else follows, including the
+   aspect ratio and the cell lines. The lines are painted as a background rather
+   than as elements, so a 21 x 9 diagram costs the same markup as a 2 x 2 one. */
+.zonegrid {
+  --cols: 16;
+  --rows: 10;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  grid-template-rows: repeat(var(--rows), 1fr);
+  aspect-ratio: var(--cols) / var(--rows);
+  max-width: 480px;
+  /* --line is deliberately stronger than --border: a hairline at border contrast
+     disappears under a translucent zone fill. Plain rgba rather than color-mix,
+     because this value is substituted into a gradient and wants to stay boring. */
+  --line: rgb(0 0 0 / .17);
+  background-color: var(--surface);
+  background-image:
+    repeating-linear-gradient(to right,  var(--line) 0 1.25px, transparent 1.25px calc(100% / var(--cols))),
+    repeating-linear-gradient(to bottom, var(--line) 0 1.25px, transparent 1.25px calc(100% / var(--rows)));
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  overflow: hidden;
+}
+.zonegrid .zone {
+  /* Translucent, so the cell lines underneath stay visible. An opaque fill hides
+     the grid entirely wherever zones tile the whole display. */
+  background: color-mix(in srgb, var(--gold) 22%, transparent);
+  border: 1.5px solid var(--gold);
+  border-radius: 4px;
+  margin: 1px;
+  display: grid; place-items: center;
+  font-size: 12px; font-weight: 500; color: var(--text);
+  text-align: center;
+}
+/* An empty cell marker, for diagrams that need to point at one cell. */
+.zonegrid .cell {
+  background: color-mix(in srgb, var(--text-dim) 18%, var(--surface));
+  margin: 1px; border-radius: 3px;
+}
+@media (prefers-color-scheme: dark) {
+  .zonegrid { --line: rgb(255 255 255 / .17); }
+}
+
+/* ---------- Footer ---------- */
+.site-foot {
+  border-top: 1px solid var(--border);
+  margin-top: 4rem; padding: 2.5rem 0;
+  font-size: 14px; color: var(--text-dim);
+}
+.site-foot .wrap { display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: center; }
+.site-foot a { color: var(--text-dim); }
+.site-foot .spacer { margin-left: auto; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 820px) {
+  .docs { grid-template-columns: 1fr; gap: 1.5rem; }
+  .docs-nav { position: static; border-bottom: 1px solid var(--border); padding-bottom: 1rem; }
+  .docs-nav ul { display: flex; flex-wrap: wrap; gap: .25rem; }
+  .hero { padding: 3rem 0 2.5rem; }
+  .site-nav { gap: .9rem; }
+  .site-nav a { font-size: 14px; }
+}
+
+@media print {
+  .site-head, .site-foot, .docs-nav, .pager, .hero-actions { display: none; }
+  body { background: #fff; color: #000; font-size: 11pt; }
+  .docs { grid-template-columns: 1fr; }
+}
+
+/* The home page's drawing of the menu bar with window buttons. */
+.menubar-demo { margin: 0 auto; max-width: 720px; }
+.menubar-demo svg { display: block; width: 100%; height: auto; border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(0,0,0,.10); }
+
+/* =============================================================================
+   Family look (2026-12-17). Paneapple lives on kristine.ehlers.me beside Kurs and Do It For Him,
+   whose pages share one aesthetic in their own colours: Poppins, a soft gradient page, a back link
+   to the front page, a centred icon mark with a white ring, generous 18px cards with a tinted
+   shadow, notes with a thick left border, and a quiet centred footer. This layer gives Paneapple
+   the same thread in gold. It overrides the rules above rather than rewriting them, so the docs
+   layout, keycaps, tables and zone diagrams keep working unchanged.
+   ============================================================================= */
+:root {
+  --font: 'Poppins', system-ui, -apple-system, sans-serif;
+  --bg-1: #fffaf0;
+  --bg-2: #fbf0da;
+  --line-warm: #f0dfbb;
+  --tint: rgb(217 138 11 / .09);
+  --tint-2: rgb(217 138 11 / .16);
+  --r-card: 14px;
+  --r-panel: 18px;
+  --r-ctl: 9px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-1: #14110b;
+    --bg-2: #0b0a08;
+    --line-warm: rgb(240 174 60 / .22);
+    --tint: rgb(0 0 0 / .35);
+    --tint-2: rgb(0 0 0 / .45);
+    --surface: rgb(255 255 255 / .045);
+    --surface-alt: rgb(255 255 255 / .07);
+    --border: rgb(240 174 60 / .18);
+  }
+}
+
+body {
+  font-size: 16px;
+  line-height: 1.65;
+  background: linear-gradient(160deg, var(--bg-1), var(--bg-2)) fixed;
+}
+@media (prefers-color-scheme: dark) {
+  body {
+    background:
+      radial-gradient(1000px 700px at 12% -10%, #3a2a0c, transparent 60%),
+      radial-gradient(900px 650px at 100% 110%, #1d1a12, transparent 55%),
+      linear-gradient(160deg, var(--bg-1), var(--bg-2)) fixed;
+  }
+}
+h1, h2, h3, h4 { letter-spacing: 0; }
+h2 { font-size: 20px; }
+h3 { font-size: 16.5px; }
+
+/* Header: no frosted bar. A back link to the front page, as on the other app pages. */
+.site-head { position: static; background: none; backdrop-filter: none; border-bottom: 0; }
+.site-head .wrap { height: 64px; }
+.back { font-size: 14px; color: var(--text-dim); border: 0; white-space: nowrap; }
+.back:hover { color: var(--gold); }
+.brand { font-size: 16px; padding-left: 1.25rem; border-left: 1px solid var(--line-warm); }
+.site-nav a { font-size: 14.5px; }
+
+/* The icon mark: the same white ring and tinted shadow as the other pages, in gold. */
+.mark {
+  width: 84px; height: 84px; margin: 0 auto 1rem; border-radius: 22px; overflow: hidden;
+  box-shadow: 0 0 0 3px #fff, 0 10px 26px rgb(217 138 11 / .28);
+}
+.mark { background: #fff; }
+.mark img { width: 100%; height: 100%; display: block; transform: scale(1.14); }
+@media (prefers-color-scheme: dark) {
+  .mark { box-shadow: 0 0 0 1px var(--line-warm), 0 12px 30px rgb(0 0 0 / .5); }
+}
+.eyebrow { font-weight: 600; color: var(--gold); letter-spacing: .02em; margin: 0 auto .25rem; }
+.hero { padding: 3rem 0 3rem; }
+.hero h1 { font-size: clamp(32px, 5vw, 46px); letter-spacing: -.01em; }
+.hero .lede { font-size: 17.5px; }
+
+/* Buttons: rounder, with the lift the App Store badges have on the other pages. */
+.btn { border-radius: var(--r-ctl); transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+.btn-primary { box-shadow: 0 6px 18px rgb(217 138 11 / .25); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgb(217 138 11 / .32); }
+.btn-secondary { border-color: var(--line-warm); }
+.btn-secondary:hover { transform: translateY(-2px); }
+
+/* Cards, notes and frames. */
+.card {
+  border-color: var(--line-warm); border-radius: var(--r-panel);
+  box-shadow: 0 6px 20px var(--tint);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.card:hover { transform: translateY(-2px); box-shadow: 0 10px 26px var(--tint-2); }
+.card-icon {
+  width: 40px; height: 40px; border-radius: 13px;
+  background: linear-gradient(150deg, #f6c766, #d98a0b); color: #fff;
+}
+.note, .warning, .tip {
+  border: 0; border-left: 4px solid var(--gold); border-radius: 12px;
+  background: var(--gold-wash); padding: 14px 18px;
+}
+.tip     { border-left-color: var(--leaf); background: color-mix(in srgb, var(--leaf) 9%, var(--surface)); }
+.warning { border-left-color: var(--warn); background: color-mix(in srgb, var(--warn) 8%, var(--surface)); }
+figure img, .shot, .shot-placeholder, pre { border-color: var(--line-warm); border-radius: var(--r-panel); }
+.menubar-demo svg { border-radius: 18px; box-shadow: 0 18px 50px rgb(217 138 11 / .16); }
+th, td { border-bottom-color: var(--line-warm); }
+.steps > li::before { background: linear-gradient(150deg, #f6c766, #d98a0b); color: #fff; border: 0; }
+.docs-nav a[aria-current="page"] { background: var(--surface); box-shadow: 0 4px 14px var(--tint); }
+.pager { border-top-color: var(--line-warm); }
+
+/* Footer: quiet and centred, like the other pages. */
+.site-foot { border-top: 0; text-align: center; margin-top: 3rem; font-size: 13px; }
+.site-foot .wrap { justify-content: center; gap: .35rem 1.1rem; }
+.site-foot a { text-decoration: underline; border: 0; }
+
+@media (max-width: 620px) {
+  .brand { display: none; }
+}

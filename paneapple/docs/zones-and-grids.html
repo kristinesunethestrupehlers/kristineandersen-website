@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zones and grids — Paneapple documentation</title>
+<meta name="description" content="How Paneapple sizes the grid for each display, how to draw and edit zones, and how dragging a window into a zone works.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/paneapple.css">
+<link rel="icon" href="../assets/img/icon.png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="back" href="https://kristine.ehlers.me/">&larr; kristine.ehlers.me</a>
+    <a class="brand" href="../index.html">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" style="color: var(--gold)">
+        <path d="M16 8.4C14.9 5.6 13.6 3.8 11.8 2.4c3.1.6 4.9 2.6 5.6 6Z" fill="#2E7D5B"/>
+        <path d="M16.4 8.4C17.1 5 18.9 3 22 2.4c-1.8 1.4-3.1 3.2-4.2 6Z" fill="#2E7D5B"/>
+        <rect x="5" y="9.5" width="22" height="20" rx="3.5" stroke="currentColor" stroke-width="2.2"/>
+        <path d="M16 10.6V28.4M6.1 19.5H25.9" stroke="currentColor" stroke-width="1.8"/>
+        <rect x="7.4" y="21.1" width="7.2" height="6.4" rx="1.4" fill="currentColor"/>
+      </svg>
+      Paneapple
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Documentation</a>
+      <a href="../download.html">Download</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap docs">
+
+<aside class="docs-nav">
+  <h4>Getting started</h4>
+  <ul>
+    <li><a href="index.html">Overview</a></li>
+    <li><a href="getting-started.html">First run</a></li>
+    <li><a href="permissions.html">Permissions</a></li>
+  </ul>
+  <h4>Using Paneapple</h4>
+  <ul>
+    <li><a href="window-dock.html">Window dock</a></li>
+    <li><a href="window-switcher.html">Window switcher</a></li>
+    <li><a href="zones-and-grids.html" aria-current="page">Zones and grids</a></li>
+    <li><a href="keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+    <li><a href="multiple-displays.html">Multiple displays</a></li>
+  </ul>
+  <h4>Help</h4>
+  <ul>
+    <li><a href="troubleshooting.html">Troubleshooting</a></li>
+  </ul>
+</aside>
+
+<main id="main" class="docs-main">
+
+<h1>Zones and grids</h1>
+<p class="docs-lede">The grid is a ruler. Zones are the rectangles you draw on it, and they
+are what windows actually snap to.</p>
+
+<div class="note">
+  <strong>An extra, off to begin with</strong>
+  Zones are switched off on a new install. Turn them on in the welcome, or with the
+  <em>Zones</em> switch at the top of <strong>Settings → Shortcuts</strong>. That one switch
+  covers the shortcuts, dragging into a zone and the grid shown while you hold the keys.
+</div>
+
+<h2>How the grid is sized</h2>
+
+<p>Paneapple gives each display a grid whose proportions match that display, so cells come
+out square. A zone four cells wide and four cells tall looks square on screen, on any
+monitor.</p>
+
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Display shape</th><th>Example</th><th>Grid</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>16:10</td><td>Built-in MacBook display</td><td>16 × 10</td></tr>
+    <tr><td>16:9</td><td>Most external monitors, 4K TVs</td><td>16 × 9</td></tr>
+    <tr><td>21:9</td><td>Ultrawide, 3440 × 1440</td><td>21 × 9</td></tr>
+    <tr><td>32:9</td><td>Super ultrawide, 5120 × 1440</td><td>32 × 9</td></tr>
+    <tr><td>3:2</td><td>Some external panels</td><td>15 × 10</td></tr>
+    <tr><td>4:3</td><td>Older displays</td><td>16 × 12</td></tr>
+    <tr><td>Portrait 16:10</td><td>Rotated monitor</td><td>10 × 16</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>An unusual shape that matches none of these gets a grid 10 rows tall with as many columns
+as its proportions need.</p>
+
+<div class="note">
+  <strong>The grid excludes the menu bar, and ignores the Dock</strong>
+  Zones are laid out in the space macOS leaves for windows, so a zone never sits under the
+  menu bar or behind the Dock. The <em>number</em> of cells is worked out from the display
+  itself, so hiding or moving the Dock rearranges nothing — your zones stay exactly where
+  they were.
+</div>
+
+<h2>A grid on its own does nothing</h2>
+
+<p>Windows never snap to individual cells. They snap to <strong>zones</strong>. The grid only
+exists to make drawing zones predictable and to let two zones share an edge exactly.</p>
+
+<figure>
+  <div class="zonegrid" style="--cols:16; --rows:10">
+    <div class="zone" style="grid-column: 1 / 11; grid-row: 1 / 11;">Main</div>
+    <div class="zone" style="grid-column: 11 / 17; grid-row: 1 / 6;">Reference</div>
+    <div class="zone" style="grid-column: 11 / 17; grid-row: 6 / 11;">Chat</div>
+  </div>
+  <figcaption>A 16 × 10 grid with three zones: a wide main pane and two stacked beside it.</figcaption>
+</figure>
+
+<h2>Drawing zones</h2>
+
+<ol class="steps">
+  <li><strong>Open Settings</strong> from the menu bar icon and go to Zones.</li>
+  <li><strong>Pick a display</strong> at the top if you have more than one. Each display has
+  its own zones.</li>
+  <li><strong>Drag on the grid</strong> to draw a rectangle. It snaps to cell edges as you
+  drag.</li>
+  <li><strong>Name it</strong> — "Main", "Editor", "Chat". Names show up on the drag overlay,
+  which makes them worth setting.</li>
+  <li><strong>Adjust it</strong> by dragging its edges or corners, or move the whole zone by
+  dragging its middle.</li>
+  <li><strong>Delete</strong> by selecting a zone and pressing <kbd>⌫</kbd>.</li>
+</ol>
+
+<figure>
+  <img src="../screenshots/zone-editor.png" width="720" height="672"
+       alt="The Zones settings pane with the Terminal zone selected. Its corners show square
+            resize handles, and the inspector below reads its name, its position as column 0 row 5,
+            and its size as 8 by 5 cells.">
+</figure>
+
+<h3>Zones may overlap, and may leave gaps</h3>
+
+<p>Nothing forces zones to tile the screen. Overlapping zones are allowed — useful for a
+"centred, large" zone sitting on top of two halves. Gaps are allowed too.</p>
+
+<p>Where a window's centre falls in a gap, Paneapple uses the nearest zone. Where it falls in
+an overlap, the zone whose centre is closest wins.</p>
+
+<h2>Presets</h2>
+
+<p>A display you have never used before starts from a preset rather than an empty grid.
+You can also apply a preset at any time, which replaces the zones on that display.</p>
+
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Preset</th><th>Zones</th><th>Good for</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Halves</td><td>2 side by side</td><td>The default on 16:10 and 16:9</td></tr>
+    <tr><td>Thirds</td><td>3 columns</td><td>Wide displays</td></tr>
+    <tr><td>Quarters</td><td>2 × 2</td><td>Large 4K displays</td></tr>
+    <tr><td>Main and sidebar</td><td>Wide left, narrow right</td><td>Writing and reference side by side</td></tr>
+    <tr><td>Three up</td><td>Wide centre, two narrower sides</td><td>The default on ultrawides</td></tr>
+    <tr><td>Full</td><td>1 zone covering everything</td><td>Using Paneapple only to maximise</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Presets are proportional, so applying "Thirds" to a 16:9 monitor and to an ultrawide gives
+each of them thirds of its own width.</p>
+
+<h2 id="drag">Dragging a window into a zone</h2>
+
+<p>Start dragging a window, then hold the overlay modifier — <kbd>fn</kbd> by default. Your
+zones appear over the screen. Move the pointer, and the zone under it is highlighted.
+Release the mouse to drop the window into that zone.</p>
+
+<ul>
+  <li>The overlay only appears while the modifier is held. Let go and the drag continues as
+  a normal drag.</li>
+  <li>Press <kbd>esc</kbd> before releasing to cancel.</li>
+  <li>The overlay appears on whichever display the pointer is on, and follows it across
+  displays.</li>
+  <li>Zone names are shown so you can aim without looking closely.</li>
+</ul>
+
+<figure>
+  <div class="shot-placeholder">
+    Screenshot: drag overlay with three zones, the one under the pointer highlighted
+    <br><small>public/screenshots/drag-overlay.png</small>
+  </div>
+</figure>
+
+<h2>Seeing the grid before you move anything</h2>
+
+<p>Hold the modifiers of your move shortcut — <kbd>fn</kbd> and <kbd>⌥</kbd> by default — without
+pressing an arrow key. Your zones appear on the screen holding the focused window, the zone that
+window is already in is marked, and each of the others is labelled with the arrow key that would
+send it there.</p>
+
+<p>It is a read-only view. Nothing moves until you press an arrow, and letting go of either
+modifier dismisses it. If you rebind the shortcuts, this follows them: switch to
+<kbd>⌃</kbd><kbd>⌥</kbd> and that becomes the combination that summons the grid.</p>
+
+<p>The labels come from asking the same question the keypress asks, so the preview cannot tell you
+one thing and the arrow key do another.</p>
+
+<div class="note">
+  <strong>This one needs Input Monitoring</strong>
+  macOS only tells an app which modifiers are held if it has Input Monitoring access. Your
+  shortcuts work perfectly well without it — only this preview does not. Turn it off in Settings,
+  under Shortcuts, if you would rather not grant it.
+  <a href="permissions.html">More about permissions →</a>
+</div>
+
+<h2>Margins and gaps</h2>
+
+<p>Two settings under Zones control spacing:</p>
+
+<div class="table-scroll">
+<table>
+  <tbody>
+    <tr><th scope="row">Outer margin</th><td>Space between a zone and the edge of the screen. Default 0.</td></tr>
+    <tr><th scope="row">Inner gap</th><td>Space between two adjacent zones. Default 0.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Both are in points and apply to every display. Setting an inner gap of 8 gives windows a
+visible separation without redrawing any zones.</p>
+
+<div class="tip">
+  <strong>Some windows refuse to fit</strong>
+  A few apps set a minimum window size and will not shrink below it. Paneapple resizes as far
+  as the app allows and then centres the window in its zone, so it stays where you meant it
+  to be even if it overflows.
+</div>
+
+<div class="pager">
+  <a href="window-switcher.html">← Window switcher</a>
+  <a href="keyboard-shortcuts.html">Keyboard shortcuts →</a>
+</div>
+
+</main>
+</div>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© 2026 Kristine Sune Thestrup Ehlers</span>
+    <a href="../index.html">Home</a>
+    <a href="../download.html">Download</a>
+    <a href="https://kristine.ehlers.me/">More apps by Kristine</a>
+  </div>
+</footer>
+
+</body>
+</html>

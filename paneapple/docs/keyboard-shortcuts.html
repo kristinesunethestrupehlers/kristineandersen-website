@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyboard shortcuts — Paneapple documentation</title>
+<meta name="description" content="Paneapple's default shortcuts, how to change them, and how conflicts are handled.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/paneapple.css">
+<link rel="icon" href="../assets/img/icon.png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="back" href="https://kristine.ehlers.me/">&larr; kristine.ehlers.me</a>
+    <a class="brand" href="../index.html">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" style="color: var(--gold)">
+        <path d="M16 8.4C14.9 5.6 13.6 3.8 11.8 2.4c3.1.6 4.9 2.6 5.6 6Z" fill="#2E7D5B"/>
+        <path d="M16.4 8.4C17.1 5 18.9 3 22 2.4c-1.8 1.4-3.1 3.2-4.2 6Z" fill="#2E7D5B"/>
+        <rect x="5" y="9.5" width="22" height="20" rx="3.5" stroke="currentColor" stroke-width="2.2"/>
+        <path d="M16 10.6V28.4M6.1 19.5H25.9" stroke="currentColor" stroke-width="1.8"/>
+        <rect x="7.4" y="21.1" width="7.2" height="6.4" rx="1.4" fill="currentColor"/>
+      </svg>
+      Paneapple
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Documentation</a>
+      <a href="../download.html">Download</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap docs">
+
+<aside class="docs-nav">
+  <h4>Getting started</h4>
+  <ul>
+    <li><a href="index.html">Overview</a></li>
+    <li><a href="getting-started.html">First run</a></li>
+    <li><a href="permissions.html">Permissions</a></li>
+  </ul>
+  <h4>Using Paneapple</h4>
+  <ul>
+    <li><a href="window-dock.html">Window dock</a></li>
+    <li><a href="window-switcher.html">Window switcher</a></li>
+    <li><a href="zones-and-grids.html">Zones and grids</a></li>
+    <li><a href="keyboard-shortcuts.html" aria-current="page">Keyboard shortcuts</a></li>
+    <li><a href="multiple-displays.html">Multiple displays</a></li>
+  </ul>
+  <h4>Help</h4>
+  <ul>
+    <li><a href="troubleshooting.html">Troubleshooting</a></li>
+  </ul>
+</aside>
+
+<main id="main" class="docs-main">
+
+<h1>Keyboard shortcuts</h1>
+<p class="docs-lede">Four shortcuts move windows between <a href="zones-and-grids.html">zones</a>. All of
+them can be changed. They work only while zones are switched on, under
+<strong>Settings → Shortcuts</strong>.</p>
+
+<h2>Defaults</h2>
+
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Shortcut</th><th>Does</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="combo"><kbd>fn</kbd><span class="plus">+</span><kbd>⌥</kbd><span class="plus">+</span><kbd>←</kbd></span></td>
+      <td>Move the focused window to the zone on the left</td>
+    </tr>
+    <tr>
+      <td><span class="combo"><kbd>fn</kbd><span class="plus">+</span><kbd>⌥</kbd><span class="plus">+</span><kbd>→</kbd></span></td>
+      <td>Move the focused window to the zone on the right</td>
+    </tr>
+    <tr>
+      <td><span class="combo"><kbd>fn</kbd><span class="plus">+</span><kbd>⌥</kbd><span class="plus">+</span><kbd>↑</kbd></span></td>
+      <td>Move the focused window to the zone above</td>
+    </tr>
+    <tr>
+      <td><span class="combo"><kbd>fn</kbd><span class="plus">+</span><kbd>⌥</kbd><span class="plus">+</span><kbd>↓</kbd></span></td>
+      <td>Move the focused window to the zone below</td>
+    </tr>
+    <tr>
+      <td>Hold <kbd>fn</kbd> while dragging</td>
+      <td>Show the zone overlay so you can drop the window into a zone</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p>Each move also <em>resizes</em> the window to fill its destination zone. Moving is not a
+nudge; it is an assignment to a zone.</p>
+
+<h2>What a keypress actually does</h2>
+
+<ol class="steps">
+  <li><strong>Finds the focused window.</strong> Whichever window has keyboard focus, in
+  whichever app.</li>
+  <li><strong>Locates it by its centre.</strong> The centre point decides which display the
+  window is on and which zone it is closest to. It does not need to match a zone exactly.</li>
+  <li><strong>Picks the next zone</strong> in the direction you pressed. Zones directly
+  beside the current one win over ones that are off to a diagonal.</li>
+  <li><strong>Moves and resizes</strong> the window to that zone.</li>
+</ol>
+
+<p>If there is no zone in that direction, Paneapple looks for a display in that direction
+instead. If there is no display either, nothing moves and the window nudges briefly so you
+can see the keypress registered. <a href="multiple-displays.html">More about multiple
+displays →</a></p>
+
+<h3>Going up fills the screen first</h3>
+
+<p>Upwards has one extra step. When a window is already in a zone at the top of the screen,
+pressing <kbd>↑</kbd> makes it fill the whole screen rather than jumping straight to the display
+above:</p>
+
+<div class="table-scroll">
+<table>
+  <thead><tr><th>You press</th><th>What happens</th></tr></thead>
+  <tbody>
+    <tr><td><kbd>↑</kbd> from a zone at the top</td><td>The window fills the screen</td></tr>
+    <tr><td><kbd>↑</kbd> again</td><td>It moves to the display above, if you have one</td></tr>
+    <tr><td><kbd>↓</kbd> from a full-screen window</td><td>It returns to the zone at the top of the screen</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Coming back down puts the window in the largest zone along the top edge — on a layout with a
+wide main pane and a narrow sidebar, that is the main pane.</p>
+
+<div class="note">
+  <strong>Only up and down</strong>
+  <kbd>←</kbd> and <kbd>→</kbd> have no fill-the-screen step. At the leftmost or rightmost zone
+  they move straight to the next display, so getting between screens sideways is always one
+  keypress.
+</div>
+
+<div class="note">
+  <strong>Moves are not exactly reversible</strong>
+  Pressing <kbd>←</kbd> then <kbd>→</kbd> returns the window to the same <em>zone</em>, but
+  not to the size it had before the first press — the first move resized it. This is
+  expected.
+</div>
+
+<h3>What the first press does</h3>
+
+<p>When a window is already lined up with a zone, every press moves it to the next zone. When
+it is not — you dragged it somewhere by hand — there are two reasonable things to do, and you
+can choose in Settings → General:</p>
+
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Setting</th><th>First press on an unaligned window</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Move to next zone</strong> (default)</td>
+      <td>Moves to the zone next to the one it is closest to. Every press behaves the same
+      way.</td>
+    </tr>
+    <tr>
+      <td><strong>Snap into nearest zone first</strong></td>
+      <td>Fills the zone on the side you pressed and stops there. A second press then moves
+      on. A full-screen window goes to the left half on <kbd>←</kbd> and the right half on
+      <kbd>→</kbd>.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p>Either way, once a window fills a zone the arrow keys move it from zone to zone.</p>
+
+<h2>Changing shortcuts</h2>
+
+<p>Open Settings from the menu bar icon and go to Shortcuts. Click a shortcut, press the
+combination you want, and it is saved. Press <kbd>esc</kbd> to cancel, or use Clear to
+remove a shortcut entirely.</p>
+
+<h3>Two kinds of combination</h3>
+
+<p>Paneapple registers your shortcut using whichever of two mechanisms suits it, and the
+difference matters only because of permissions:</p>
+
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>If your shortcut uses</th><th>Then</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Only <kbd>⌘</kbd> <kbd>⌥</kbd> <kbd>⌃</kbd> <kbd>⇧</kbd></td>
+      <td>Registered with the system directly. Needs no permission beyond Accessibility, and
+      is the more robust of the two.</td>
+    </tr>
+    <tr>
+      <td><kbd>fn</kbd> in any position</td>
+      <td>Requires Input Monitoring, because macOS does not report <kbd>fn</kbd> to apps
+      without it. <a href="permissions.html">Why →</a></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p>If you would rather not grant Input Monitoring, a good alternative is
+<span class="combo"><kbd>⌃</kbd><span class="plus">+</span><kbd>⌥</kbd><span class="plus">+</span>arrows</span>.
+It needs nothing extra and rarely clashes with anything.</p>
+
+<h2>Conflicts</h2>
+
+<p>The shortcut editor warns you when a combination is likely to be taken. It cannot know
+about every app, so the warning is advisory rather than a block — you can use the
+combination anyway.</p>
+
+<p>Combinations worth knowing about:</p>
+
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Combination</th><th>Usually belongs to</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><span class="combo"><kbd>⌃</kbd><span class="plus">+</span>arrows</span></td><td>Mission Control and Spaces switching</td></tr>
+    <tr><td><span class="combo"><kbd>⌘</kbd><span class="plus">+</span>arrows</span></td><td>Text editing — start and end of line or document</td></tr>
+    <tr><td><span class="combo"><kbd>⌥</kbd><span class="plus">+</span>arrows</span></td><td>Word-by-word movement in text fields</td></tr>
+    <tr><td><span class="combo"><kbd>fn</kbd><span class="plus">+</span>arrows</span></td><td>Home, End, Page Up and Page Down</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>The default adds <kbd>⌥</kbd> to <kbd>fn</kbd> specifically to stay clear of the plain
+<kbd>fn</kbd>+arrow behaviour in the last row.</p>
+
+<div class="tip">
+  <strong>Shortcut does nothing in one particular app?</strong>
+  Some apps claim shortcuts for themselves before any other app can see them. Try the
+  shortcut in Finder — if it works there, the other app is intercepting it, and a different
+  combination is the fix.
+</div>
+
+<div class="pager">
+  <a href="zones-and-grids.html">← Zones and grids</a>
+  <a href="multiple-displays.html">Multiple displays →</a>
+</div>
+
+</main>
+</div>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© 2026 Kristine Sune Thestrup Ehlers</span>
+    <a href="../index.html">Home</a>
+    <a href="../download.html">Download</a>
+    <a href="https://kristine.ehlers.me/">More apps by Kristine</a>
+  </div>
+</footer>
+
+</body>
+</html>

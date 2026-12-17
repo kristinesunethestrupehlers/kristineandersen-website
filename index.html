@@ -80,6 +80,16 @@
   .c-difh .name{color:#ecd4a0;}
   .c-difh .desc{color:rgba(242,239,230,.68);}
   .c-difh .badge{box-shadow:0 4px 12px rgba(217,180,106,.22);}
+  .c-pane{background:linear-gradient(155deg,#fff8ea,#fbeccb); border:1px solid #f1dcae;}
+  .c-pane .ic{box-shadow:0 0 0 2.5px #fff, 0 5px 14px rgba(217,138,11,.25);}
+  .c-pane .name{color:#3a2a0c;}
+  .c-pane .desc{color:#5e4a26;}
+  .c-pane .mac{
+    position:relative; z-index:1; display:inline-block; margin-top:12px; padding:8px 14px;
+    border-radius:9px; background:#1d1d1f; color:#fff; font-size:13px; font-weight:500;
+    box-shadow:0 4px 12px rgba(217,138,11,.22); transition:transform .15s ease;
+  }
+  .c-pane .mac:hover{transform:translateY(-1px); text-decoration:none;}
   .fill{background:#fff6d6; padding:1px 6px; border-radius:5px; color:#8a6d00; font-weight:500;}
   .linkedin{
     display:inline-flex; align-items:center; gap:9px;
@@ -128,6 +138,14 @@
       <a class="badge" href="https://apps.apple.com/app/id6802657066">
         <img src="app-store-badge-en.svg" alt="Download Do It For Him on the App Store" width="120" height="40">
       </a>
+    </div>
+    <div class="card c-pane">
+      <a class="stretch" href="paneapple/">
+        <span class="ic"><img src="paneapple/assets/img/icon.png" alt=""></span>
+        <span class="name">Paneapple</span>
+        <div class="desc">Mac app that puts a button for each open window in the menu bar. Click one, and that window comes to the front. Free.</div>
+      </a>
+      <a class="mac" href="paneapple/download.html">Download for Mac</a>
     </div>
   </div>
 
