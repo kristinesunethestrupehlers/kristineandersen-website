@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Window switcher — Docklings documentation</title>
+<meta name="description" content="Cycle every window on every screen, one entry per window. How the switcher works, what it hides, and why previews are optional.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/paneapple.css">
+<link rel="icon" href="../assets/img/icon.png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="back" href="https://kristine.ehlers.me/">&larr; kristine.ehlers.me</a>
+    <a class="brand" href="../index.html">
+      <img src="../assets/img/icon.png" alt="">
+      Docklings
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Documentation</a>
+      <a href="../download.html">Download</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap docs">
+
+<aside class="docs-nav">
+  <h4>Getting started</h4>
+  <ul>
+    <li><a href="index.html">Overview</a></li>
+    <li><a href="getting-started.html">First run</a></li>
+    <li><a href="permissions.html">Permissions</a></li>
+  </ul>
+  <h4>Using Docklings</h4>
+  <ul>
+    <li><a href="window-dock.html">Window dock</a></li>
+    <li><a href="window-switcher.html" aria-current="page">Window switcher</a></li>
+    <li><a href="zones-and-grids.html">Zones and grids</a></li>
+    <li><a href="keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+    <li><a href="multiple-displays.html">Multiple displays</a></li>
+  </ul>
+  <h4>Help</h4>
+  <ul>
+    <li><a href="troubleshooting.html">Troubleshooting</a></li>
+  </ul>
+</aside>
+
+<main id="main" class="docs-main">
+
+<h1>Window switcher</h1>
+<p class="docs-lede">Hold <kbd>⌥</kbd> and press <kbd>⇥</kbd> to cycle every window on every screen —
+one entry per <em>window</em>, not per application.</p>
+
+<div class="note">
+  <strong>An extra, off to begin with</strong>
+  Switch it on in the welcome, or under <strong>Settings → Switcher</strong>. It needs Input
+  Monitoring, because macOS only reports <kbd>⌥⇥</kbd> to apps that have it.
+</div>
+
+<p>macOS already has <span class="combo"><kbd>⌘</kbd><span class="plus">+</span><kbd>⇥</kbd></span>, and
+it switches between <em>applications</em>. If you have three documents open in one editor and a browser
+window behind them, it treats the editor as a single destination. Docklings's switcher treats each
+window as its own destination, which is usually what you meant.</p>
+
+<h2>Turning it on</h2>
+
+<p>It is <strong>off by default</strong>. Open <strong>Settings&nbsp;→&nbsp;Switcher</strong> and switch
+on <em>Window switcher</em>.</p>
+
+<div class="note">
+  <strong>The switcher needs Input Monitoring.</strong>
+  <kbd>⇥</kbd> has to be intercepted before the focused app sees it, or pressing it would switch windows
+  <em>and</em> insert a tab character. Only an event tap can do that. Your movement shortcuts are
+  unaffected — they keep working without it.
+  <a href="permissions.html">More about permissions →</a>
+</div>
+
+<h2>Keys</h2>
+
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Key</th><th>Does</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="combo"><kbd>⌥</kbd><span class="plus">+</span><kbd>⇥</kbd></span></td>
+      <td>Open the switcher, then step forwards. The first press lands on the window you were in
+          <em>before</em> this one, so a single press-and-release flips between your last two windows</td>
+    </tr>
+    <tr>
+      <td><span class="combo"><kbd>⌥</kbd><span class="plus">+</span><kbd>⇧</kbd><span class="plus">+</span><kbd>⇥</kbd></span></td>
+      <td>Step backwards</td>
+    </tr>
+    <tr>
+      <td><span class="combo"><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd></span></td>
+      <td>Move the selection while the switcher is open</td>
+    </tr>
+    <tr>
+      <td><span class="combo"><kbd>1</kbd><kbd>…</kbd><kbd>9</kbd></span></td>
+      <td>Jump straight to that position</td>
+    </tr>
+    <tr>
+      <td>Release <kbd>⌥</kbd></td>
+      <td>Raise the selected window and give it the keyboard</td>
+    </tr>
+    <tr>
+      <td><kbd>esc</kbd></td>
+      <td>Cancel. Nothing is raised and nothing moves</td>
+    </tr>
+    <tr>
+      <td><span class="combo"><kbd>⌥</kbd><span class="plus">+</span><kbd>⌫</kbd></span></td>
+      <td>Hide the selected window from the switcher for good — see
+          <a href="#ignoring">Ignoring windows</a></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p>The shortcut is configurable. macOS leaves
+<span class="combo"><kbd>⌥</kbd><span class="plus">+</span><kbd>⇥</kbd></span> unbound, which is why it
+is the default — nothing has to be taken away from the system to use it.</p>
+
+<h3>Replacing <kbd>⌘⇥</kbd></h3>
+
+<p>A separate switch takes over the system app switcher. It is off by default, and worth understanding
+before you turn it on:</p>
+
+<ul>
+  <li>It stops working while a <strong>password field</strong> has focus. macOS blocks all key monitoring
+      then, by design, and no app can change that.</li>
+  <li><span class="combo"><kbd>⌥</kbd><span class="plus">+</span><kbd>⇥</kbd></span> keeps working either
+      way, so you always have a switcher to fall back on.</li>
+</ul>
+
+<h2>What appears</h2>
+
+<p>Each tile shows the application's icon, the application's name, and the window's own name. With more
+than one screen connected, a badge names the screen the window is on. Minimised windows are badged too,
+and raising one un-minimises it.</p>
+
+<p>Applications publish more "windows" than you would expect — Finder lists the desktop, editors list
+colour pickers, browsers list picture-in-picture helpers. Docklings hides these with no configuration
+from you: it offers standard document windows, and drops anything untitled and smaller than
+200&nbsp;×&nbsp;200 points.</p>
+
+<p>Two switches widen that when you need them. <em>Include dialogs and palettes</em>, for apps that keep
+real work in a window macOS does not call standard. And <em>Include windows on other Spaces</em> — off by
+default, because raising one of those switches Space, which is a bigger jump than a tile in a grid
+suggests.</p>
+
+<h2 id="ignoring">Ignoring windows</h2>
+
+<p>When a helper window does slip through, press
+<span class="combo"><kbd>⌥</kbd><span class="plus">+</span><kbd>⌫</kbd></span> on it. Docklings shows the
+rule it is about to save, in words, before saving it — something like <em>"CotEditor · no title, smaller
+than 200 × 200"</em>. A rule you cannot read is a rule that silently hides real windows later.</p>
+
+<p>Rules are kept as narrow as possible on purpose: ignoring one palette must never hide that app's
+document windows.</p>
+
+<p>Docklings also ships with a short list of rules for helper windows in common applications. Every one
+can be switched off individually in <strong>Settings&nbsp;→&nbsp;Switcher</strong>. A rule that is wrong
+for you should never be a trap.</p>
+
+<h2>Previews are optional</h2>
+
+<div class="note">
+  <strong>Thumbnails are the only part of Docklings that needs Screen Recording.</strong>
+  Everything else on this page works without it.
+</div>
+
+<p>By default a tile shows the application's icon inside an outline of the window's real proportions.
+That needs no extra permission, and in practice it is enough to tell windows apart.</p>
+
+<p>For live thumbnails, switch on <em>Window previews</em> in
+<strong>Settings&nbsp;→&nbsp;Switcher</strong>. Docklings asks for Screen Recording
+<strong>only at that moment</strong> — never during setup, and never at all if you leave the switch
+alone. Decline it, or revoke it later, and the switcher goes quietly back to icons. Nothing breaks.</p>
+
+<p>With previews on, Docklings takes one snapshot per window as the panel opens and forgets it a few
+seconds later. It does not record, and nothing leaves your Mac. macOS may need the app relaunched before
+a newly granted permission takes effect.</p>
+
+<h2>If nothing happens</h2>
+
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Symptom</th><th>Cause</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><kbd>⇥</kbd> inserts a tab instead of switching</td>
+      <td>Input Monitoring is not granted, so the key cannot be intercepted. Settings&nbsp;→&nbsp;Switcher
+          says so, with a button to fix it</td>
+    </tr>
+    <tr>
+      <td>Works everywhere except one app</td>
+      <td>That app is probably showing a password field. Key monitoring is blocked system-wide while one
+          has focus</td>
+    </tr>
+    <tr>
+      <td>A window you want is missing</td>
+      <td>It may be on another Space — turn on <em>Include windows on other Spaces</em>. Otherwise it is a
+          non-standard window: turn on <em>Include dialogs and palettes</em>, or check whether a rule under
+          <em>Ignored windows</em> matches it</td>
+    </tr>
+    <tr>
+      <td>Tiles show icons rather than thumbnails</td>
+      <td>Previews are off, or Screen Recording was declined. Both are fine — the switcher is complete
+          either way</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="pager">
+  <a href="window-dock.html">← Window dock</a>
+  <a href="zones-and-grids.html">Zones and grids →</a>
+</div>
+
+</main>
+</div>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© 2026 Kristine Sune Thestrup Ehlers</span>
+    <a href="../index.html">Home</a>
+    <a href="../download.html">Download</a>
+    <a href="https://kristine.ehlers.me/">More apps by Kristine</a>
+  </div>
+</footer>
+
+</body>
+</html>

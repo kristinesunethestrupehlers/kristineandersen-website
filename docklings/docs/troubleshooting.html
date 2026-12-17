@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting — Docklings documentation</title>
+<meta name="description" content="Fixes for the common ways Docklings stops working: permissions, replaced app copies, apps that resize oddly, and full-screen windows.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/paneapple.css">
+<link rel="icon" href="../assets/img/icon.png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="back" href="https://kristine.ehlers.me/">&larr; kristine.ehlers.me</a>
+    <a class="brand" href="../index.html">
+      <img src="../assets/img/icon.png" alt="">
+      Docklings
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Documentation</a>
+      <a href="../download.html">Download</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap docs">
+
+<aside class="docs-nav">
+  <h4>Getting started</h4>
+  <ul>
+    <li><a href="index.html">Overview</a></li>
+    <li><a href="getting-started.html">First run</a></li>
+    <li><a href="permissions.html">Permissions</a></li>
+  </ul>
+  <h4>Using Docklings</h4>
+  <ul>
+    <li><a href="window-dock.html">Window dock</a></li>
+    <li><a href="window-switcher.html">Window switcher</a></li>
+    <li><a href="zones-and-grids.html">Zones and grids</a></li>
+    <li><a href="keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+    <li><a href="multiple-displays.html">Multiple displays</a></li>
+  </ul>
+  <h4>Help</h4>
+  <ul>
+    <li><a href="troubleshooting.html" aria-current="page">Troubleshooting</a></li>
+  </ul>
+</aside>
+
+<main id="main" class="docs-main">
+
+<h1>Troubleshooting</h1>
+<p class="docs-lede">Almost everything that goes wrong is a permission, and almost every
+permission problem is the same one.</p>
+
+<h2>Nothing happens when I press the shortcut</h2>
+
+<p>Docklings usually tells you why. When a shortcut cannot move anything, a short message
+appears near the top of the screen, for example when the window is in full screen, when
+nothing is selected, or when Docklings has lost its Accessibility access. If you see one,
+do what it says.</p>
+
+<p>If no message appears at all, work through these in order.</p>
+
+<ol class="steps">
+  <li><strong>Check Docklings is running.</strong> Look for its icon in the menu bar. It has
+  no Dock icon, so the menu bar is the only place it appears.</li>
+
+  <li><strong>Open Settings and look at the permission status.</strong> Both permissions are
+  shown with their live state, which is faster than checking System Settings.</li>
+
+  <li><strong>Check Accessibility.</strong> System Settings → Privacy &amp; Security →
+  Accessibility. Docklings must be present <em>and</em> switched on. If it is listed but off,
+  turning it on is the fix.</li>
+
+  <li><strong>Remove and re-add it.</strong> If Docklings appears to be switched on and still
+  does nothing, select it, press <kbd>−</kbd> to remove it, then <kbd>+</kbd> to add it back
+  from your Applications folder. This is the single most common fix, and the reason is in the
+  next section.</li>
+
+  <li><strong>Quit and reopen Docklings</strong> after any permission change.</li>
+
+  <li><strong>Try the shortcut in Finder.</strong> If it works in Finder but not in one
+  particular app, that app is claiming the shortcut for itself. Pick a different combination
+  in Settings → Shortcuts.</li>
+</ol>
+
+<h2>It worked, then I updated the app and it stopped</h2>
+
+<p>macOS grants permissions to a specific copy of an application, identified by its signature
+and location. Replacing the app can leave the old entry in the Accessibility list pointing at
+something that no longer exists, while looking perfectly fine.</p>
+
+<p>The fix is to remove the stale entry and add the new one:</p>
+
+<ol class="steps">
+  <li><strong>Quit Docklings.</strong></li>
+  <li><strong>Open</strong> System Settings → Privacy &amp; Security → Accessibility.</li>
+  <li><strong>Select Docklings and press <kbd>−</kbd>.</strong></li>
+  <li><strong>Press <kbd>+</kbd></strong> and choose Docklings from your Applications folder.</li>
+  <li><strong>Repeat for Input Monitoring</strong> if you use <kbd>fn</kbd> shortcuts.</li>
+  <li><strong>Open Docklings again.</strong></li>
+</ol>
+
+<h2>The fn shortcuts do nothing, but Control-Option works</h2>
+
+<p>That combination of symptoms means Input Monitoring specifically. Check System Settings →
+Privacy &amp; Security → Input Monitoring, and grant it to Docklings — then quit and reopen
+the app, because this permission is not always picked up while it is running.</p>
+
+<p>If you would rather not grant it, open Settings → Shortcuts and pick combinations built
+from <kbd>⌘</kbd>, <kbd>⌥</kbd>, <kbd>⌃</kbd> and <kbd>⇧</kbd> only.
+<a href="permissions.html">Why fn is different →</a></p>
+
+<h2>Shortcuts stop working after a while</h2>
+
+<p>If <kbd>fn</kbd> shortcuts work after launch and then stop, macOS has most likely shut down
+Docklings's keyboard observation — this can happen if the system considers the app to have
+been too slow to respond. Docklings detects this and restarts it automatically, but if you
+hit it repeatedly, quitting and reopening will clear it, and switching to a
+<kbd>⌃</kbd><kbd>⌥</kbd> combination avoids that mechanism entirely.</p>
+
+<h2>A window moves but ends up the wrong size</h2>
+
+<p>Some apps do not resize the way they are asked to.</p>
+
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>What you see</th><th>Why</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>The window is bigger than its zone</td>
+      <td>The app enforces a minimum window size. Docklings resizes as far as it is allowed
+      and centres the window in the zone.</td>
+    </tr>
+    <tr>
+      <td>The window moves but does not resize</td>
+      <td>A few apps ignore resize requests entirely, usually when a modal sheet or dialog is
+      open. Dismiss it and try again.</td>
+    </tr>
+    <tr>
+      <td>A browser or Electron app resizes oddly</td>
+      <td>These apps handle resizing differently when their own accessibility support is
+      active. Docklings works around it, but if a specific app misbehaves consistently it is
+      worth reporting.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Full-screen windows will not move</h2>
+
+<p>A window in macOS full-screen mode — the green button, or Split View — cannot be moved or
+resized by any app. This is a macOS restriction and not something Docklings can work around.
+Docklings shows a message saying so. Leave full screen first, with <kbd>fn</kbd>&nbsp;<kbd>F</kbd>
+or the green button, then use your shortcut.</p>
+
+<p>Maximising with Docklings instead of using full screen keeps the menu bar visible and keeps
+the window movable. A "Full" zone covering the whole grid does exactly that.</p>
+
+<h2>Zones vanished after changing displays</h2>
+
+<p>Check Settings → Zones and make sure the right display is selected at the top — each
+display has its own zones, so this often looks like loss when it is the wrong display being
+shown.</p>
+
+<p>If you changed a display's resolution, zones are re-fitted to the new grid and keep their
+proportions, so they may be in the right place but a slightly different size.</p>
+
+<p>If two identical monitors have swapped their zones, that is the identical-serial-number
+case. <a href="multiple-displays.html">More on that →</a></p>
+
+<h2>Starting again from scratch</h2>
+
+<p>To reset everything — zones, shortcuts and settings — quit Docklings and run:</p>
+
+<pre><code>rm -rf ~/Library/Application\ Support/Docklings
+defaults delete me.ehlers.kristine.Docklings</code></pre>
+
+<p>Reopening Docklings then behaves like a first launch, welcome screen included. Your
+permissions are not affected, because macOS keeps those separately.</p>
+
+<div class="pager">
+  <a href="multiple-displays.html">← Multiple displays</a>
+  <a href="index.html">Overview →</a>
+</div>
+
+</main>
+</div>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© 2026 Kristine Sune Thestrup Ehlers</span>
+    <a href="../index.html">Home</a>
+    <a href="../download.html">Download</a>
+    <a href="https://kristine.ehlers.me/">More apps by Kristine</a>
+  </div>
+</footer>
+
+</body>
+</html>

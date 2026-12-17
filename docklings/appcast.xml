@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <title>Docklings</title>
+    <link>https://kristine.ehlers.me/docklings/appcast.xml</link>
+    <language>en</language>
+    <item>
+      <title>Docklings 1.0</title>
+      <pubDate>Thu, 17 Dec 2026 13:18:28 +0000</pubDate>
+      <sparkle:version>1</sparkle:version>
+      <sparkle:shortVersionString>1.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/kristinesunethestrupehlers/kristineandersen-website/releases/download/docklings-1.0/Docklings-1.0.dmg" sparkle:edSignature="tyI0oObPfzd9D8XpgZXE5+KHrTz8IgBou5etKTP46qwo+4l7O+zfO6qVL9P9xWWjMNYMWxP3MwQF0xpXJFLHBQ==" length="3379265" type="application/octet-stream"/>
+    </item>
+  </channel>
+</rss>
