@@ -55,8 +55,9 @@
 
 <h1>Permissions</h1>
 <p class="docs-lede">The dock needs one macOS permission, Accessibility. Input Monitoring is only
-for the extras, and Screen Recording only for window previews. Both are asked for only when you
-switch on the thing that needs them.</p>
+for the extras, and Screen Recording only for pictures of your windows. Input Monitoring is asked for
+only when you switch an extra on. Screen Recording is asked for in the welcome, where pictures are on to
+begin with, and you can say no.</p>
 
 <div class="table-scroll">
 <table>
@@ -78,7 +79,7 @@ switch on the thing that needs them.</p>
       <td>Screen Recording</td>
       <td>Thumbnails in the <a href="window-switcher.html">window switcher</a> and the
           <a href="window-dock.html">window dock</a></td>
-      <td>Optional, off by default, and asked for only when you turn previews on</td>
+      <td>Optional. Asked for in the welcome, where pictures are on to begin with. Say no and only the pictures are missing</td>
     </tr>
   </tbody>
 </table>
@@ -119,7 +120,7 @@ Input Monitoring, and turn on Docklings.</p>
   switcher are the only things that cannot work without it.
 </div>
 
-<h2>Screen Recording, optional and off by default</h2>
+<h2>Screen Recording, optional</h2>
 
 <p>Two features can use it, and both are the same thing: <strong>pictures of window
 contents</strong>, on the <a href="window-dock.html">window dock</a>'s hover card and in the
@@ -127,9 +128,9 @@ contents</strong>, on the <a href="window-dock.html">window dock</a>'s hover car
 without it: the switcher shows the application's icon and the window's name, and the dock's card shows the
 title.</p>
 
-<p>Docklings asks for this permission <strong>only at the moment you switch previews on</strong>: with
-<em>Picture on hover</em> in the welcome, or in Settings&nbsp;→&nbsp;Dock or Settings&nbsp;→&nbsp;Switcher.
-Leave that switch off and it is never asked for. If you
+<p>macOS asks for this permission when you reach <em>Picture on hover</em> in the welcome, which is on
+to begin with. Switch it off there and it is not asked for. Later, it is asked for when you switch
+previews on in Settings&nbsp;→&nbsp;Dock or Settings&nbsp;→&nbsp;Switcher. If you
 decline, or revoke it later, both go back to names and icons and nothing breaks. Switch previews off and
 Docklings stops capturing entirely.</p>
 

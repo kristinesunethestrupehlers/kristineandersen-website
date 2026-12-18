@@ -57,7 +57,51 @@
 <p class="docs-lede">Almost everything that goes wrong is a permission, and almost every
 permission problem is the same one.</p>
 
-<h2>Nothing happens when I press the shortcut</h2>
+<h2 id="no-buttons">No window buttons in the menu bar</h2>
+
+<ol>
+  <li><strong>Check Docklings is running.</strong> Its duck sits in the menu bar. It has no icon in the
+  macOS Dock.</li>
+  <li><strong>Check Accessibility.</strong> Without it Docklings cannot see any windows. Open
+  Settings&nbsp;→&nbsp;Permissions to see its state, or follow the steps under
+  <a href="#updated">It worked, then I updated the app</a>.</li>
+  <li><strong>Check the dock is on.</strong> Settings&nbsp;→&nbsp;Dock&nbsp;→&nbsp;<em>Window dock</em>.</li>
+  <li><strong>Look for a small tab.</strong> With <em>Hide automatically</em> on, or after clicking the
+  duck, the dock is folded away. Point at the tab or click it.</li>
+  <li><strong>Full screen.</strong> If you switched off <em>Show over full-screen apps</em>, the dock steps
+  aside while a full-screen app is in front.</li>
+  <li><strong>A hidden menu bar.</strong> If macOS hides the menu bar automatically, the dock goes with it
+  and comes back when the bar does.</li>
+</ol>
+
+<p>Some buttons but not all? The windows that do not fit are in the <strong>+</strong> button at the end,
+and a window can be left out by a rule under Settings&nbsp;→&nbsp;Switcher&nbsp;→&nbsp;Ignored windows.</p>
+
+<h2 id="click">A click on a button does nothing</h2>
+
+<p>The window may be on another Space or another screen: clicking it switches there, so look around. If
+nothing at all comes forward, Docklings has most likely lost its Accessibility access, usually after an
+update. The fix is under <a href="#updated">It worked, then I updated the app</a>. An app that is not
+responding cannot be brought forward by anyone until it recovers.</p>
+
+<h2 id="find-window"><kbd>⌥</kbd><kbd>Space</kbd> does not open Find a window</h2>
+
+<ul>
+  <li><strong>Another app has it.</strong> Only one app can own a shortcut, and launchers such as Alfred
+  use <kbd>⌥</kbd><kbd>Space</kbd> by default. Change the shortcut in that app, then quit and reopen
+  Docklings.</li>
+  <li><strong>It is switched off.</strong> Settings&nbsp;→&nbsp;Switcher&nbsp;→&nbsp;<em>Find a window with
+  ⌥Space</em>.</li>
+</ul>
+
+<h2 id="pictures">No pictures when I hover</h2>
+
+<p>Pictures need Screen Recording. Check Settings&nbsp;→&nbsp;Dock&nbsp;→&nbsp;<em>Preview on hover</em>,
+and that Docklings is switched on under System Settings&nbsp;→&nbsp;Privacy &amp; Security&nbsp;→&nbsp;Screen
+&amp; System Audio Recording. macOS may ask you to quit and reopen Docklings after granting it. Without it the
+card still shows the window's name.</p>
+
+<h2>A zone shortcut does nothing</h2>
 
 <p>Docklings usually tells you why. When a shortcut cannot move anything, a short message
 appears near the top of the screen, for example when the window is in full screen, when
@@ -70,7 +114,7 @@ do what it says.</p>
   <li><strong>Check Docklings is running.</strong> Look for its icon in the menu bar. It has
   no Dock icon, so the menu bar is the only place it appears.</li>
 
-  <li><strong>Open Settings and look at the permission status.</strong> Both permissions are
+  <li><strong>Open Settings and look at the permission status.</strong> Each permission is
   shown with their live state, which is faster than checking System Settings.</li>
 
   <li><strong>Check Accessibility.</strong> System Settings → Privacy &amp; Security →
@@ -89,7 +133,7 @@ do what it says.</p>
   in Settings → Shortcuts.</li>
 </ol>
 
-<h2>It worked, then I updated the app and it stopped</h2>
+<h2 id="updated">It worked, then I updated the app and it stopped</h2>
 
 <p>macOS grants permissions to a specific copy of an application, identified by its signature
 and location. Replacing the app can leave the old entry in the Accessibility list pointing at
